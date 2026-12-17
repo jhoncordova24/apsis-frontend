@@ -21,6 +21,7 @@ export default function Hero() {
 
   useEffect(() => {
     const f = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
       spot.current?.style.setProperty("--mx", `${e.clientX}px`);
       spot.current?.style.setProperty("--my", `${e.clientY}px`);
     };

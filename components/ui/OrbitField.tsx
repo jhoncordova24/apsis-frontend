@@ -16,7 +16,7 @@ export default function OrbitField({ progress }: { progress: MotionValue<number>
     const canvas = ref.current!;
     const ctx = canvas.getContext("2d")!;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let w = 0, h = 0, dpr = 1, raf = 0, visible = true;
+    let w = 0, h = 0, lastW = 0, dpr = 1, raf = 0, visible = true;
     let parts: P[] = [];
     const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
     let scroll = 0;
@@ -42,10 +42,14 @@ export default function OrbitField({ progress }: { progress: MotionValue<number>
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = canvas.clientWidth; h = canvas.clientHeight;
+      const nw = canvas.clientWidth, nh = canvas.clientHeight;
+      // En móvil la barra del navegador cambia la altura al deslizar: no reconstruir las partículas por eso.
+      const widthChanged = Math.abs(nw - lastW) > 1;
+      if (!widthChanged && parts.length && Math.abs(nh - h) < 160) return;
+      w = nw; h = nh; lastW = nw;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      build();
+      if (widthChanged || !parts.length) build();
     };
 
     const pos = (p: P, th: number, ox: number, oy: number, rot: number) => {
@@ -81,6 +85,7 @@ export default function OrbitField({ progress }: { progress: MotionValue<number>
     };
 
     const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
       mouse.tx = e.clientX / window.innerWidth - 0.5;
       mouse.ty = e.clientY / window.innerHeight - 0.5;
     };

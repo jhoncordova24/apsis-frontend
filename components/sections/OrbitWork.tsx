@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useMotionValueEvent, useSpring } from "framer-motion";
 import { copy } from "@/lib/content/copy";
 import { cn } from "@/lib/utils";
@@ -19,29 +19,36 @@ const arc = (() => {
 export default function OrbitWork() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const p = useSpring(useTransform(scrollYProgress, [0.05, 0.95], [0, 1], { clamp: true }), { stiffness: 90, damping: 24 });
+  const p = useSpring(useTransform(scrollYProgress, [0.03, 0.9], [0, 1], { clamp: true }), { stiffness: 120, damping: 26 });
   const cx = useTransform(p, (v) => pt(Math.min(Math.max(v, 0), 1)).x);
   const cy = useTransform(p, (v) => pt(Math.min(Math.max(v, 0), 1)).y);
   const [active, setActive] = useState(0);
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const f = () => setMobile(mq.matches);
+    f(); mq.addEventListener("change", f);
+    return () => mq.removeEventListener("change", f);
+  }, []);
   useMotionValueEvent(p, "change", (v) => setActive(Math.min(3, Math.round(v * 3))));
 
   return (
-    <section id="orbita" ref={ref} className="relative h-[480vh]">
-      <div className="sticky top-0 flex h-svh items-start overflow-hidden pb-6 pt-20 md:items-center md:pb-0 md:pt-0">
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-4 px-6 md:gap-10 lg:grid-cols-[1fr_1.3fr]">
+    <section id="orbita" ref={ref} className="relative h-[270vh] md:h-[480vh]">
+      <div className="sticky top-0 flex h-svh items-center overflow-hidden pb-8 pt-24 md:pb-0 md:pt-0">
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-8 px-6 md:gap-10 lg:grid-cols-[1fr_1.3fr]">
           <div>
-            <p className="mono mb-2 text-[11px] tracking-[0.2em] text-emerald md:mb-4 md:text-xs">LA ÓRBITA DE TRABAJO</p>
-            <h2 className="display mb-5 text-[1.75rem] font-semibold leading-tight md:mb-10 md:text-6xl">
+            <p className="mono mb-3 text-[11px] tracking-[0.2em] text-emerald md:mb-4 md:text-xs">LA ÓRBITA DE TRABAJO</p>
+            <h2 className="display mb-7 text-[1.6rem] font-semibold leading-snug md:mb-10 md:text-6xl">
               De la idea al lanzamiento, paso a paso.
             </h2>
-            <ol className="space-y-3 md:space-y-5">
+            <ol className="space-y-4 md:space-y-5">
               {copy.phases.map((ph, i) => (
-                <li key={ph.title} className={cn("flex gap-5 transition-all duration-500", i === active ? "opacity-100" : "opacity-30")}>
+                <li key={ph.title} className={cn("flex gap-4 transition-all md:gap-5 duration-500", i === active ? "opacity-100" : "opacity-30")}>
                   <span className={cn("mono mt-1 text-sm", i === active ? "text-emerald" : "text-white/60")}>0{i + 1}</span>
                   <div>
-                    <h3 className="display text-xl font-medium md:text-2xl">{ph.title}</h3>
+                    <h3 className="display text-lg font-medium leading-snug md:text-2xl">{ph.title}</h3>
                     <div className={cn("grid transition-all duration-500", i === active ? "grid-rows-[1fr] pt-2" : "grid-rows-[0fr]")}>
-                      <p className="overflow-hidden text-sm leading-relaxed text-white/60 md:text-base">{ph.text}</p>
+                      <p className="overflow-hidden text-[13px] leading-relaxed text-white/60 md:text-base">{ph.text}</p>
                     </div>
                   </div>
                 </li>
@@ -49,7 +56,7 @@ export default function OrbitWork() {
             </ol>
           </div>
 
-          <svg viewBox="0 0 1000 600" className="max-h-[28svh] w-full md:max-h-none" fill="none" aria-hidden>
+          <svg viewBox={mobile ? "60 90 880 440" : "0 0 1000 600"} className="mt-2 max-h-[34svh] w-full md:max-h-none" fill="none" aria-hidden>
             <defs>
               <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
                 <feGaussianBlur stdDeviation="8" />
@@ -67,8 +74,8 @@ export default function OrbitWork() {
                 const n = pt(i / 3);
                 return (
                   <g key={i}>
-                    <circle cx={n.x} cy={n.y} r={i === active ? 7 : 4} fill={i <= active ? "#00b37e" : "#0d0e12"} stroke={i <= active ? "#00b37e" : "#ffffff55"} style={{ transition: "all .4s" }} />
-                    <text x={n.x} y={n.y + (i === 1 ? 30 : -18)} textAnchor="middle" fontSize="13" fill={i === active ? "#10b981" : "#ffffff55"} fontFamily="var(--font-jetbrains)" letterSpacing="2" transform={`rotate(${-TILT} ${n.x} ${n.y})`}>
+                    <circle cx={n.x} cy={n.y} r={i === active ? (mobile ? 10 : 7) : (mobile ? 6 : 4)} fill={i <= active ? "#00b37e" : "#0d0e12"} stroke={i <= active ? "#00b37e" : "#ffffff55"} style={{ transition: "all .4s" }} />
+                    <text x={n.x} y={n.y + (i === 1 ? 30 : -18)} textAnchor="middle" fontSize={mobile ? 20 : 13} fill={i === active ? "#10b981" : "#ffffff55"} fontFamily="var(--font-jetbrains)" letterSpacing="2" transform={`rotate(${-TILT} ${n.x} ${n.y})`}>
                       {copy.phases[i].tag}
                     </text>
                   </g>

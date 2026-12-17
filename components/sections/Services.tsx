@@ -1,4 +1,5 @@
 "use client";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import SpotlightCard from "@/components/ui/SpotlightCard";
 import LaptopScreenMock from "@/components/ui/LaptopScreenMock";
@@ -9,13 +10,26 @@ import { copy } from "@/lib/content/copy";
 import { fadeUp } from "@/lib/animations/variants";
 
 export default function Services() {
+  const track = useRef<HTMLDivElement>(null);
+  const [idx, setIdx] = useState(0);
+  const onScroll = () => {
+    const el = track.current;
+    if (!el) return;
+    const child = el.children[0] as HTMLElement | undefined;
+    if (!child) return;
+    setIdx(Math.round(el.scrollLeft / (child.offsetWidth + 16)));
+  };
   return (
-    <section id="servicios" className="mx-auto max-w-7xl px-6 py-32">
+    <section id="servicios" className="mx-auto max-w-7xl px-6 py-20 md:py-32">
       <p className="mono mb-4 text-xs tracking-[0.2em] text-emerald">SERVICIOS</p>
-      <h2 className="display mb-16 max-w-3xl text-4xl font-semibold leading-tight md:text-6xl">
+      <h2 className="display mb-10 max-w-3xl md:mb-16 text-3xl font-semibold leading-tight sm:text-4xl md:text-6xl">
         Ingeniería de punta a punta. Un solo equipo.
       </h2>
-      <div className="grid gap-4 md:grid-cols-6">
+      <div
+        ref={track}
+        onScroll={onScroll}
+        className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:snap-none md:grid-cols-6 md:overflow-visible md:p-0"
+      >
         {copy.services.map((s, i) => {
           return (
             <motion.div
@@ -25,7 +39,7 @@ export default function Services() {
               initial="hidden"
               whileInView="show"
               viewport={{ once: true, margin: "-80px" }}
-              className={s.span}
+              className={`w-[85%] shrink-0 snap-center md:w-auto md:shrink ${s.span}`}
             >
               <SpotlightCard className="h-full min-h-[260px]">
                 {i === 0 && (
@@ -49,6 +63,11 @@ export default function Services() {
             </motion.div>
           );
         })}
+      </div>
+      <div className="mt-2 flex items-center justify-center gap-2 md:hidden" aria-hidden>
+        {copy.services.map((s, i) => (
+          <span key={s.title} className={`h-1.5 rounded-full transition-all ${i === idx ? "w-6 bg-emerald" : "w-1.5 bg-white/25"}`} />
+        ))}
       </div>
     </section>
   );

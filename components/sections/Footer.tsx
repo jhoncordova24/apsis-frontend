@@ -12,19 +12,19 @@ export default function Footer() {
   const glow = useTransform(scrollYProgress, [0, 1], [0.3, 1]);
 
   return (
-    <footer id="contacto" ref={ref} className="relative overflow-hidden pt-32">
+    <footer id="contacto" ref={ref} className="relative overflow-hidden pt-24 md:pt-32">
       <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
-        <h2 className="display text-4xl font-semibold leading-tight md:text-6xl">{copy.cta.title}</h2>
+        <h2 className="display text-3xl font-semibold leading-tight sm:text-4xl md:text-6xl">{copy.cta.title}</h2>
         <p className="mx-auto mt-6 max-w-xl text-white/60">{copy.cta.text}</p>
         <div className="mt-12">
           <MagneticButton href={`mailto:${copy.cta.email}`} onClick={openQuote}>
             {copy.cta.button}
           </MagneticButton>
         </div>
-        <p className="mono mt-6 text-xs text-white/40">{copy.cta.email}</p>
+        <p className="mono mt-6 break-all text-xs text-white/40">{copy.cta.email}</p>
       </div>
 
-      <div className="relative mt-24 h-[38vw] min-h-[220px]">
+      <div className="relative mt-16 h-[38vw] min-h-[200px] md:mt-24 md:min-h-[220px]">
         {/* horizonte luminoso */}
         <motion.div
           style={{ opacity: glow }}
@@ -43,7 +43,7 @@ export default function Footer() {
       </div>
 
       <div className="relative z-20 border-t border-line bg-void">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-6 py-6 sm:flex-row">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-6 py-6 pb-24 text-center sm:flex-row sm:pb-6">
           <span className="mono text-[11px] text-white/40">© 2026 APSIS — Desarrollo de Software</span>
           <span className="mono text-[11px] text-white/40">Apsis (n.): el punto más alto de una órbita.</span>
         </div>
