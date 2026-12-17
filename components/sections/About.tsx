@@ -89,7 +89,7 @@ const visuals: Record<string, ReactNode> = {
 export default function About() {
   const { eyebrow, title, text, values } = copy.about;
   return (
-    <section id="nosotros" className="mx-auto max-w-7xl px-6 py-20 sm:py-32">
+    <section id="nosotros" className="overflow-x-clip mx-auto max-w-7xl px-6 py-20 sm:py-32">
       <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <p className="mono mb-4 text-xs tracking-[0.2em] text-emerald">{eyebrow}</p>
