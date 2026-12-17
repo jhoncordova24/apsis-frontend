@@ -65,7 +65,7 @@ export default function OrbitField({ progress }: { progress: MotionValue<number>
       mouse.y += (mouse.ty - mouse.y) * 0.05;
       ctx.clearRect(0, 0, w, h);
       ctx.globalCompositeOperation = "lighter";
-      const ox = w * 0.5 + mouse.x * 40, oy = h * 0.58 + mouse.y * 26;
+      const ox = w * 0.5 + mouse.x * 40, oy = h * (w < 700 ? 0.44 : 0.58) + mouse.y * 26;
       const rot = scroll * 1.3;
       const boost = 1 + scroll * 5;
       for (const p of parts) {

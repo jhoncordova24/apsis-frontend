@@ -43,7 +43,7 @@ export default function Footer() {
       </div>
 
       <div className="relative z-20 border-t border-line bg-void">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 py-6 pl-6 pr-24 text-center sm:flex-row sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-6 pb-20 pt-6 text-center sm:flex-row sm:py-6">
           <span className="mono text-[11px] text-white/40">© 2026 APSIS — Desarrollo de Software</span>
           <span className="mono text-[11px] text-white/40">Apsis (n.): el punto más alto de una órbita.</span>
         </div>
