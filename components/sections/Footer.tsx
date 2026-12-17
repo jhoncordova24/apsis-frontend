@@ -8,8 +8,8 @@ import { copy } from "@/lib/content/copy";
 export default function Footer() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
-  const y = useTransform(scrollYProgress, [0, 1], [120, 0]);
-  const glow = useTransform(scrollYProgress, [0, 1], [0.3, 1]);
+  const y = useTransform(scrollYProgress, [0, 0.8], [120, 0]);
+  const glow = useTransform(scrollYProgress, [0, 0.8], [0.3, 1]);
 
   return (
     <footer id="contacto" ref={ref} className="relative overflow-hidden pt-24 md:pt-32">
@@ -43,7 +43,7 @@ export default function Footer() {
       </div>
 
       <div className="relative z-20 border-t border-line bg-void">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-6 py-6 pb-24 text-center sm:flex-row sm:pb-6">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 py-6 pl-6 pr-24 text-center sm:flex-row sm:px-6">
           <span className="mono text-[11px] text-white/40">© 2026 APSIS — Desarrollo de Software</span>
           <span className="mono text-[11px] text-white/40">Apsis (n.): el punto más alto de una órbita.</span>
         </div>

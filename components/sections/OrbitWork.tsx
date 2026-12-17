@@ -34,8 +34,8 @@ export default function OrbitWork() {
 
   return (
     <section id="orbita" ref={ref} className="relative h-[270vh] md:h-[480vh]">
-      <div className="sticky top-0 flex h-svh items-center overflow-hidden pb-8 pt-24 md:pb-0 md:pt-0">
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-8 px-6 md:gap-10 lg:grid-cols-[1fr_1.3fr]">
+      <div className="sticky top-0 flex h-svh items-start overflow-hidden pb-8 pt-24 md:pb-0 md:pt-0">
+        <div className="mx-auto my-auto grid w-full max-w-7xl items-center gap-8 px-6 md:gap-10 lg:grid-cols-[1fr_1.3fr]">
           <div>
             <p className="mono mb-3 text-[11px] tracking-[0.2em] text-emerald md:mb-4 md:text-xs">LA ÓRBITA DE TRABAJO</p>
             <h2 className="display mb-7 text-[1.6rem] font-semibold leading-snug md:mb-10 md:text-6xl">
@@ -56,7 +56,7 @@ export default function OrbitWork() {
             </ol>
           </div>
 
-          <svg viewBox={mobile ? "60 90 880 440" : "0 0 1000 600"} className="mt-2 max-h-[34svh] w-full md:max-h-none" fill="none" aria-hidden>
+          <svg viewBox={mobile ? "60 50 880 500" : "0 0 1000 600"} className="mt-2 max-h-[34svh] w-full overflow-visible md:max-h-none" fill="none" aria-hidden>
             <defs>
               <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
                 <feGaussianBlur stdDeviation="8" />
