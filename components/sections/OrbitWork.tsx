@@ -39,7 +39,7 @@ export default function OrbitWork() {
           <div>
             <p className="mono mb-3 text-[11px] tracking-[0.2em] text-emerald md:mb-4 md:text-xs">LA ÓRBITA DE TRABAJO</p>
             <h2 className="display mb-7 text-[1.6rem] font-semibold leading-snug md:mb-10 md:text-6xl">
-              De la idea al lanzamiento, paso a paso.
+              De la idea al lanzamiento.
             </h2>
             <ol className="space-y-4 md:space-y-5">
               {copy.phases.map((ph, i) => (
@@ -75,7 +75,7 @@ export default function OrbitWork() {
                 return (
                   <g key={i}>
                     <circle cx={n.x} cy={n.y} r={i === active ? (mobile ? 10 : 7) : (mobile ? 6 : 4)} fill={i <= active ? "#00b37e" : "#0d0e12"} stroke={i <= active ? "#00b37e" : "#ffffff55"} style={{ transition: "all .4s" }} />
-                    <text x={n.x} y={n.y + (i === 1 ? 30 : -18)} textAnchor="middle" fontSize={mobile ? 20 : 13} fill={i === active ? "#10b981" : "#ffffff55"} fontFamily="var(--font-jetbrains)" letterSpacing="2" transform={`rotate(${-TILT} ${n.x} ${n.y})`}>
+                    <text x={n.x} y={n.y + (i === 1 ? 30 : -18)} textAnchor="middle" fontSize={mobile ? 18 : 12} fill={i === active ? "#10b981" : "#ffffff55"} fontFamily="var(--font-jetbrains)" letterSpacing="2" transform={`rotate(${-TILT} ${n.x} ${n.y})`}>
                       {copy.phases[i].tag}
                     </text>
                   </g>

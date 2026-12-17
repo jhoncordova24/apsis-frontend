@@ -28,7 +28,7 @@ export default function Services() {
       <div
         ref={track}
         onScroll={onScroll}
-        className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:snap-none md:grid-cols-6 md:overflow-visible md:p-0"
+        className="flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:snap-none md:grid-cols-6 md:overflow-visible md:p-0"
       >
         {copy.services.map((s, i) => {
           return (

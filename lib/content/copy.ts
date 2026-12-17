@@ -25,10 +25,10 @@ export const copy = {
     ],
   },
   phases: [
-    { tag: "PERIAPSIS", title: "Descubrimiento & Arquitectura", text: "Antes de escribir código, medimos. Definimos alcance, riesgos, modelo de datos y arquitectura. Entregable: un plan técnico que puedes auditar." },
-    { tag: "ASCENSO", title: "Ingeniería & Desarrollo", text: "Sprints semanales con demo en producción-like. TypeScript estricto, tests donde duele y revisión de código en cada merge." },
-    { tag: "CULMINACIÓN", title: "Optimización & Despliegue", text: "Core Web Vitals, observabilidad, CI/CD y despliegues sin downtime. Lo que no se mide, no se lanza." },
-    { tag: "APOAPSIS", title: "Escala Orbital", text: "Soporte, métricas y evolución continua. Tu producto crece sin reescribirse: la arquitectura ya lo previó." },
+    { tag: "DESCUBRIMIENTO", title: "Descubrimiento", text: "Definimos alcance, riesgos y arquitectura. Entregable: un plan técnico auditable." },
+    { tag: "DESARROLLO", title: "Desarrollo", text: "Sprints semanales con demo, TypeScript estricto y revisión de código en cada merge." },
+    { tag: "DESPLIEGUE", title: "Despliegue", text: "Optimización, CI/CD y lanzamientos sin downtime. Lo que no se mide, no se lanza." },
+    { tag: "ESCALA", title: "Escala", text: "Soporte, métricas y evolución continua, sin reescribir tu producto." },
   ],
   services: [
     { title: "Desarrollo Web Full-Stack", text: "Next.js, APIs tipadas y bases de datos bien modeladas. Productos rápidos, accesibles y listos para tráfico real.", tags: ["Next.js", "Node", "PostgreSQL"], span: "md:col-span-4" },
