@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@source "../app";
+@source "../components";
+@source "../lib";
+
+@theme inline {
+  --color-void: #08080a;
+  --color-space: #0d0e12;
+  --color-emerald: #00b37e;
+  --color-emerald-glow: #10b981;
+  --color-emerald-deep: #059669;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+html { background: #08080a; color-scheme: dark; }
+body {
+  background: radial-gradient(120% 80% at 50% -10%, #0d0e12 0%, #08080a 60%);
+  color: #fff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: #00b37e; color: #08080a; }
+
+.display { font-family: var(--font-display); letter-spacing: -0.03em; }
+.mono { font-family: var(--font-mono); }
+.grain::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .035;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; } }
+
+/* ── ArchitectureDiagram: pulso esmeralda al hacer hover en la tarjeta (.group) ── */
+.arch-pulse {
+  stroke-dasharray: 14 200;
+  stroke-dashoffset: 14;
+  opacity: 0;
+  filter: drop-shadow(0 0 4px #00b37e) drop-shadow(0 0 10px rgba(0, 179, 126, 0.6));
+}
+.arch-dot { opacity: 0.35; transition: opacity 0.4s; }
+.arch-status { transition: fill 0.4s; }
+.arch-latency { opacity: 0; transition: opacity 0.5s; }
+.arch-node-box { transition: stroke 0.4s, fill 0.4s; }
+
+.group:hover .arch-pulse-a { animation: arch-travel 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.group:hover .arch-pulse-b { animation: arch-travel 2.4s cubic-bezier(0.4, 0, 0.2, 1) 1.2s infinite; }
+.group:hover .arch-dot { opacity: 1; }
+.group:hover .arch-status { fill: #00b37e; }
+.group:hover .arch-latency { opacity: 1; }
+.group:hover .arch-node-box { stroke: rgba(0, 179, 126, 0.35); fill: rgba(0, 179, 126, 0.03); }
+.group:hover .arch-node-1 .arch-node-box { stroke: rgba(0, 179, 126, 0.5); }
+
+@keyframes arch-travel {
+  0%   { stroke-dashoffset: 14; opacity: 0; }
+  8%   { opacity: 1; }
+  45%  { stroke-dashoffset: -100; opacity: 1; }
+  50%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .arch-pulse-a,
+  .group:hover .arch-pulse-b { animation: none; }
+}
+
+/* ── PhoneScreenMock: contenido animado ── */
+.phone-bar { transform-origin: bottom; animation: phone-bar 3.2s ease-in-out infinite; }
+.phone-row { animation: phone-row 4s ease-out infinite; }
+.phone-check { opacity: 0; animation: phone-check 4s ease-out infinite; }
+.phone-dot { animation: phone-dot 1.8s ease-in-out infinite; }
+.phone-value { animation: phone-dot 3.2s ease-in-out infinite; }
+
+@keyframes phone-bar {
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(1); }
+}
+@keyframes phone-row {
+  0% { opacity: 0; transform: translateY(8px); }
+  12%, 85% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(0); }
+}
+@keyframes phone-check {
+  0%, 10% { opacity: 0; }
+  20%, 85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes phone-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+/* ── TerminalMock / AgentFlowMock: líneas que aparecen en secuencia ── */
+.term-line { opacity: 0; animation: term-line 6s ease-out infinite; }
+@keyframes term-line {
+  0% { opacity: 0; transform: translateY(4px); }
+  8%, 88% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(0); }
+}
+.flow-line { stroke-dasharray: 6 40; animation: flow-line 2.4s linear infinite; }
+@keyframes flow-line {
+  from { stroke-dashoffset: 46; }
+  to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .term-line { animation: none; opacity: 1; }
+  .flow-line { animation: none; }
+}
+
+/* ── LaptopScreenMock: líneas de código que se "escriben" ── */
+.laptop-line { transform-origin: left; animation: laptop-line 5s ease-out infinite; }
+@keyframes laptop-line {
+  0% { transform: scaleX(0); opacity: 0; }
+  15%, 85% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .laptop-line { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phone-bar, .phone-row, .phone-check, .phone-dot, .phone-value { animation: none; }
+  .phone-check { opacity: 1; }
+}
