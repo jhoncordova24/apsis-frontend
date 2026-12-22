@@ -1,12 +1,20 @@
 "use client";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
 export default function SpotlightCard({ children, className }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const onMove = (e: React.PointerEvent) => {
+  // Fuera de pantalla se pausan las animaciones CSS del contenido (ver [data-offscreen] en globals.css)
+  useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    const io = new IntersectionObserver(([entry]) => el.toggleAttribute("data-offscreen", !entry.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const onMove = (e: React.PointerEvent) => {
+    const el = ref.current;
+    if (!el || e.pointerType !== "mouse") return;
     const r = el.getBoundingClientRect();
     el.style.setProperty("--x", `${e.clientX - r.left}px`);
     el.style.setProperty("--y", `${e.clientY - r.top}px`);

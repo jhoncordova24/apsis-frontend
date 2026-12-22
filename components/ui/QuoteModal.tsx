@@ -71,7 +71,7 @@ export default function QuoteModal() {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25 }}
-      className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto overscroll-contain bg-void/80 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto overscroll-contain bg-void/90 p-4 md:bg-void/80 md:backdrop-blur-md"
       onMouseDown={(e) => e.target === e.currentTarget && setOpen(false)}
       role="dialog"
       data-lenis-prevent

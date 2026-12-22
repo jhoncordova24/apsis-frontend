@@ -56,9 +56,14 @@ export default function OrbitWork() {
 
           <svg viewBox={mobile ? "60 50 880 500" : "0 0 1000 600"} className="mt-2 max-h-[34svh] w-full overflow-visible md:max-h-none" fill="none" aria-hidden>
             <defs>
-              <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="8" />
-              </filter>
+              {/* Degradado en vez de feGaussianBlur: el filtro se recalculaba en cada fotograma del scroll */}
+              <radialGradient id="glow">
+                <stop offset="0" stopColor="#10b981" stopOpacity=".6" />
+                <stop offset=".3" stopColor="#10b981" stopOpacity=".52" />
+                <stop offset=".55" stopColor="#10b981" stopOpacity=".28" />
+                <stop offset=".8" stopColor="#10b981" stopOpacity=".06" />
+                <stop offset="1" stopColor="#10b981" stopOpacity="0" />
+              </radialGradient>
             </defs>
             <g transform={`rotate(${TILT} ${CX} ${CY})`}>
               <ellipse cx={CX} cy={CY} rx={RX} ry={RY} stroke="#fff" strokeOpacity=".1" strokeDasharray="2 8" />
@@ -80,7 +85,7 @@ export default function OrbitWork() {
                 );
               })}
               {/* punto luminoso */}
-              <motion.circle cx={cx} cy={cy} r="22" fill="#10b981" opacity=".6" filter="url(#glow)" />
+              <motion.circle cx={cx} cy={cy} r="40" fill="url(#glow)" />
               <motion.circle cx={cx} cy={cy} r="7" fill="#fff" />
               <motion.circle cx={cx} cy={cy} r="4" fill="#00b37e" />
             </g>

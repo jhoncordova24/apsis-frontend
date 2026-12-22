@@ -18,7 +18,7 @@ export default function Footer() {
 
   return (
     <footer id="contacto" ref={ref} className="relative overflow-hidden pt-24 md:pt-32">
-      <motion.div style={{ y: textY }} className="relative z-10 mx-auto max-w-4xl px-6 text-center">
+      <motion.div style={{ y: textY }} className="will-change-transform relative z-10 mx-auto max-w-4xl px-6 text-center">
         <h2 className="display text-3xl font-semibold leading-tight sm:text-4xl md:text-6xl">{copy.cta.title}</h2>
         <p className="mx-auto mt-6 max-w-xl text-white/60">{copy.cta.text}</p>
         <div className="mt-12">
@@ -33,14 +33,16 @@ export default function Footer() {
         {/* horizonte luminoso */}
         <motion.div
           style={{ opacity: glow, y: horizonY }}
-          className="pointer-events-none absolute inset-x-[-20%] bottom-0 h-full"
+          className="pointer-events-none will-change-transform absolute inset-x-[-20%] bottom-0 h-full"
         >
-          <div className="absolute inset-x-0 bottom-[-60%] h-[120%] rounded-[50%] bg-emerald-glow/30 blur-[100px]" />
+          {/* En móvil el resplandor es un degradado: un blur de 100px es de lo más caro para su GPU */}
+          <div className="absolute inset-x-0 bottom-[-60%] hidden h-[120%] rounded-[50%] bg-emerald-glow/30 blur-[100px] md:block" />
+          <div className="absolute inset-x-0 bottom-[-80%] h-[200%] bg-[radial-gradient(closest-side,rgba(16,185,129,.3),transparent)] md:hidden" />
           <div className="absolute inset-x-[10%] bottom-[-50%] h-[100%] rounded-[50%] border-t border-emerald-glow/80 bg-void shadow-[0_-10px_60px_#10b981aa]" />
         </motion.div>
         <motion.div
           style={{ y: wordY }}
-          className="display pointer-events-none absolute inset-x-0 bottom-[-0.12em] z-10 select-none text-center text-[26vw] font-bold leading-none tracking-[-0.06em] text-white/90 [mask-image:linear-gradient(#000_30%,transparent_95%)]"
+          className="display will-change-transform pointer-events-none absolute inset-x-0 bottom-[-0.12em] z-10 select-none text-center text-[26vw] font-bold leading-none tracking-[-0.06em] text-white/90 [mask-image:linear-gradient(#000_30%,transparent_95%)]"
           aria-hidden
         >
           <VariableProximity text="APSIS" />

@@ -7,6 +7,7 @@ export default function MagneticButton({ children, href, onClick }: { children: 
   const x = useSpring(useMotionValue(0), { stiffness: 220, damping: 18 });
   const y = useSpring(useMotionValue(0), { stiffness: 220, damping: 18 });
   const move = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
     const r = ref.current!.getBoundingClientRect();
     x.set((e.clientX - (r.left + r.width / 2)) * 0.35);
     y.set((e.clientY - (r.top + r.height / 2)) * 0.35);

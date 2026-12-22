@@ -38,10 +38,13 @@ export default function About() {
       >
         {/* El diámetro llega justo a las esquinas inferiores: radio = distancia desde el centro del borde superior */}
         <div aria-hidden className="pointer-events-none absolute inset-0 [container-type:size]">
-          <motion.div
-            style={{ x: "-50%", y: "-50%", scale: reduce ? 1 : scale }}
-            className="absolute left-1/2 top-0 aspect-square w-[calc(2*hypot(50cqw,100cqh)+2px)] rounded-full bg-emerald"
-          />
+          {/* En móvil el círculo se dibuja a 1/4 y se amplía x4: misma animación con una textura 16 veces menor */}
+          <div className="absolute left-1/2 top-0 h-0 w-0 origin-top-left [--q:4] scale-[4] md:scale-none md:[--q:1]">
+            <motion.div
+              style={{ x: "-50%", y: "-50%", scale: reduce ? 1 : scale }}
+              className="absolute left-0 top-0 aspect-square w-[calc((2*hypot(50cqw,100cqh)+4px)/var(--q))] rounded-full bg-emerald will-change-transform"
+            />
+          </div>
         </div>
         <div className="relative mx-auto max-w-7xl px-6 py-14 md:pt-20 md:pb-16">
           <div className="grid gap-x-16 lg:grid-cols-[7fr_5fr] lg:items-start">

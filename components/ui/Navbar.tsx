@@ -9,8 +9,11 @@ export default function Navbar() {
   const [solid, setSolid] = useState(false);
   const [active, setActive] = useState("");
   useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 768px)");
     const f = () => {
       setSolid(window.scrollY > 40);
+      // En móvil los links están ocultos: no hace falta medir las secciones en cada scroll
+      if (!desktop.matches) return;
       const line = window.innerHeight * 0.4;
       let current = "";
       for (const n of copy.nav) {
@@ -33,7 +36,7 @@ export default function Navbar() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-colors duration-500",
-        solid && "bg-void/85 backdrop-blur-xl"
+        solid && "bg-void md:bg-void/85 md:backdrop-blur-xl"
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">

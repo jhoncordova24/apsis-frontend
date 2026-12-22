@@ -9,10 +9,10 @@ const eyebrowIn: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
 };
 
-/* BlurText (React Bits), adaptado a framer-motion */
-const blurWord: Variants = {
-  hidden: { opacity: 0, y: -20, filter: "blur(10px)" },
-  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.7, ease: EASE } },
+/* Solo opacidad y desplazamiento: animar blur obliga a repintar cada palabra en cada fotograma */
+const wordIn: Variants = {
+  hidden: { opacity: 0, y: -20 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
 };
 
 type Props = {
@@ -44,8 +44,7 @@ export default function SectionHeading({ eyebrow, title, className, compact, pla
       >
         {title.split(" ").map((word, i) => (
           <span key={i} aria-hidden>
-            {/* En táctiles se anula el blur (obliga a repintar en cada fotograma): quedan solo opacidad y desplazamiento */}
-            <motion.span variants={blurWord} className="inline-block pointer-coarse:filter-none!">
+            <motion.span variants={wordIn} className="inline-block">
               {word}
             </motion.span>{" "}
           </span>

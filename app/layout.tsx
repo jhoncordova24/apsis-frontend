@@ -7,7 +7,8 @@ import "./globals.css";
 
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk" });
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
+// Solo se usa en los mockups de código, más abajo: no compite con la carga inicial
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", preload: false });
 
 export const metadata: Metadata = {
   title: "APSIS",

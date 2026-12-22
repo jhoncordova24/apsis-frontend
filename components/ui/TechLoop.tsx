@@ -48,6 +48,7 @@ export default function TechLoop() {
           gap={64}
           labels="inline"
           scaleOnHover
+          intro={false}
           ariaLabel={`Tecnologías que usamos (${i + 1})`}
         />
       ))}

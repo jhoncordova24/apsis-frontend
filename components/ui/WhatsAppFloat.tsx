@@ -38,7 +38,7 @@ export default function WhatsAppFloat() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Contactar por WhatsApp"
-        className="relative flex h-16 w-16 items-center justify-center rounded-full bg-void/90 text-emerald shadow-lg backdrop-blur-sm transition hover:scale-105 hover:bg-void active:scale-95"
+        className="relative flex h-16 w-16 items-center justify-center rounded-full bg-void/90 text-emerald shadow-lg transition hover:scale-105 hover:bg-void active:scale-95"
       >
         <WhatsAppIcon />
       </a>
