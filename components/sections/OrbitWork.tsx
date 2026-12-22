@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useMotionValueEvent, useSpring } from "framer-motion";
+import SectionHeading from "@/components/ui/SectionHeading";
 import { copy } from "@/lib/content/copy";
 import { cn } from "@/lib/utils";
 
@@ -37,10 +38,7 @@ export default function OrbitWork() {
       <div className="sticky top-0 flex h-svh items-start overflow-hidden pb-8 pt-24 md:pb-0 md:pt-0">
         <div className="mx-auto my-auto grid w-full max-w-7xl items-center gap-8 px-6 md:gap-10 lg:grid-cols-[1fr_1.3fr]">
           <div>
-            <p className="mono mb-3 text-[11px] tracking-[0.2em] text-emerald md:mb-4 md:text-xs">LA ÓRBITA DE TRABAJO</p>
-            <h2 className="display mb-7 text-[1.6rem] font-semibold leading-snug md:mb-10 md:text-6xl">
-              De la idea al lanzamiento.
-            </h2>
+            <SectionHeading compact eyebrow="LA ÓRBITA DE TRABAJO" title="De la idea al lanzamiento." />
             <ol className="space-y-4 md:space-y-5">
               {copy.phases.map((ph, i) => (
                 <li key={ph.title} className={cn("flex gap-4 transition-all md:gap-5 duration-500", i === active ? "opacity-100" : "opacity-30")}>
@@ -75,7 +73,7 @@ export default function OrbitWork() {
                 return (
                   <g key={i}>
                     <circle cx={n.x} cy={n.y} r={i === active ? (mobile ? 10 : 7) : (mobile ? 6 : 4)} fill={i <= active ? "#00b37e" : "#0d0e12"} stroke={i <= active ? "#00b37e" : "#ffffff55"} style={{ transition: "all .4s" }} />
-                    <text x={n.x} y={n.y + (i === 1 ? 30 : -18)} textAnchor="middle" fontSize={mobile ? 18 : 12} fill={i === active ? "#10b981" : "#ffffff55"} fontFamily="var(--font-jetbrains)" letterSpacing="2" transform={`rotate(${-TILT} ${n.x} ${n.y})`}>
+                    <text x={n.x} y={n.y + (i === 1 ? 30 : -18)} textAnchor="middle" fontSize={mobile ? 18 : 12} fill={i === active ? "#10b981" : "#ffffff55"} fontFamily="var(--font-space-grotesk)" letterSpacing="2" transform={`rotate(${-TILT} ${n.x} ${n.y})`}>
                       {copy.phases[i].tag}
                     </text>
                   </g>

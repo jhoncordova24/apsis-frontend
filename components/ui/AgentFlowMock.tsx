@@ -2,6 +2,8 @@
  * Workflow estilo n8n (SVG + CSS): trigger → AI Agent (con modelo/memoria/tool)
  * → IF → dos acciones. Animaciones: .flow-line y .term-line en globals.css.
  */
+import { useId } from "react";
+
 type NodeProps = { x: number; y: number; w?: number; h?: number; label: string; accent?: boolean; delay: number; children: React.ReactNode };
 
 function Node({ x, y, w = 44, h = 44, label, accent, delay, children }: NodeProps) {
@@ -36,17 +38,19 @@ function Sub({ x, label, delay }: { x: number; label: string; delay: number }) {
 const wire = "rgba(255,255,255,.28)";
 
 export default function AgentFlowMock({ className }: { className?: string }) {
+  // id único: el mock se monta dos veces (carrusel móvil y panel desktop)
+  const dots = useId();
   return (
     <div aria-hidden className={`mx-auto my-4 w-full max-w-lg ${className ?? ""}`}>
       <div className="flex items-center rounded-xl md:aspect-[490/239] border border-white/15 bg-[#101116] p-3 shadow-[0_20px_60px_-15px_rgba(0,179,126,.25)] transition-transform duration-500 group-hover:-translate-y-1">
         <svg viewBox="0 0 490 215" className="w-full" fill="none">
           {/* fondo punteado tipo canvas */}
           <defs>
-            <pattern id="n8n-dots" width="14" height="14" patternUnits="userSpaceOnUse">
+            <pattern id={dots} width="14" height="14" patternUnits="userSpaceOnUse">
               <circle cx="1" cy="1" r="0.8" fill="rgba(255,255,255,.1)" />
             </pattern>
           </defs>
-          <rect width="490" height="215" fill="url(#n8n-dots)" />
+          <rect width="490" height="215" fill={`url(#${dots})`} />
 
           {/* conexiones principales */}
           <path d="M64 92 H140" stroke={wire} strokeWidth={1.5} />

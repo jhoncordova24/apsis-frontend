@@ -28,12 +28,12 @@ export default function LaptopScreenMock({ className }: { className?: string }) 
                   <span className="h-1 w-1 rounded-full bg-white/25" />
                   <span className="h-1 w-1 rounded-full bg-white/25" />
                   <span className="h-1 w-1 rounded-full bg-white/25" />
-                  <span className="mono ml-1 text-[7px] text-white/40">api/route.ts</span>
+                  <span className="code ml-1 text-[7px] text-white/40">api/route.ts</span>
                 </div>
                 <div className="space-y-1.5">
                   {code.map((l, i) => (
                     <div key={i} className={`flex items-center gap-1.5 ${l.indent ? "pl-3" : ""}`}>
-                      <span className="mono w-2 text-[6px] text-white/20">{i + 1}</span>
+                      <span className="code w-2 text-[6px] text-white/20">{i + 1}</span>
                       <span
                         className={`laptop-line h-1 rounded ${l.c}`}
                         style={{ width: l.w, animationDelay: `${i * 0.35}s` }}
@@ -47,12 +47,12 @@ export default function LaptopScreenMock({ className }: { className?: string }) 
               <div className="flex flex-col p-2 pt-3">
                 <div className="mb-1.5 flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] px-1.5 py-[2px]">
                   <span className="phone-dot h-1 w-1 rounded-full bg-emerald" />
-                  <span className="mono text-[6px] text-white/40">apsis.dev</span>
+                  <span className="code text-[6px] text-white/40">apsis.dev</span>
                 </div>
                 <div className="rounded-md border border-white/10 bg-white/[0.03] p-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="mono text-[6px] text-white/40">REQ/S</span>
-                    <span className="mono phone-value text-[6px] text-emerald">200 OK</span>
+                    <span className="code text-[6px] text-white/40">REQ/S</span>
+                    <span className="code phone-value text-[6px] text-emerald">200 OK</span>
                   </div>
                   <div className="mt-1 flex h-6 items-end gap-[2px]">
                     {[40, 65, 50, 85, 60, 95].map((h, k) => (

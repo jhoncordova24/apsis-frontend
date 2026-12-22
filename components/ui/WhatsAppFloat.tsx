@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useState } from "react";
 
 const NUMBER = "51957995839";
 
@@ -16,14 +17,28 @@ function WhatsAppIcon({ size = 36 }: { size?: number }) {
 }
 
 export default function WhatsAppFloat() {
+  // En celular se oculta al llegar a la franja final del footer para no tapar el texto.
+  const [atEnd, setAtEnd] = useState(false);
+  useEffect(() => {
+    const bar = document.getElementById("footer-bar");
+    if (!bar) return;
+    const observer = new IntersectionObserver(([entry]) => setAtEnd(entry.isIntersecting));
+    observer.observe(bar);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="fixed bottom-5 right-5 z-50 md:bottom-8 md:right-8">
+    <div
+      className={`fixed bottom-5 right-5 z-50 transition-[opacity,visibility] md:bottom-8 md:right-8 ${
+        atEnd ? "max-sm:invisible max-sm:opacity-0" : ""
+      }`}
+    >
       <a
         href={`https://wa.me/${NUMBER}?text=${encodeURIComponent(MESSAGE)}`}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Contactar por WhatsApp"
-        className="relative flex h-16 w-16 items-center justify-center rounded-full bg-transparent backdrop-blur-sm text-emerald transition hover:scale-105 hover:bg-emerald/10 active:scale-95"
+        className="relative flex h-16 w-16 items-center justify-center rounded-full bg-void/90 text-emerald shadow-lg backdrop-blur-sm transition hover:scale-105 hover:bg-void active:scale-95"
       >
         <WhatsAppIcon />
       </a>

@@ -27,11 +27,17 @@ export default function QuoteModal() {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     document.addEventListener("keydown", onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    // El overflow va en <html>, que es quien hace scroll; además hay que detener Lenis
+    const root = document.documentElement;
+    const { overflow, scrollbarGutter } = root.style;
+    root.style.overflow = "hidden";
+    root.style.scrollbarGutter = "stable";
+    window.dispatchEvent(new CustomEvent("scroll-lock", { detail: true }));
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prev;
+      root.style.overflow = overflow;
+      root.style.scrollbarGutter = scrollbarGutter;
+      window.dispatchEvent(new CustomEvent("scroll-lock", { detail: false }));
     };
   }, [open]);
 
@@ -65,9 +71,10 @@ export default function QuoteModal() {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25 }}
-      className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-void/80 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto overscroll-contain bg-void/80 p-4 backdrop-blur-md"
       onMouseDown={(e) => e.target === e.currentTarget && setOpen(false)}
       role="dialog"
+      data-lenis-prevent
       aria-modal="true"
       aria-label="Cotizar proyecto"
     >
@@ -76,7 +83,7 @@ export default function QuoteModal() {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 24, scale: 0.97 }}
         transition={{ duration: 0.45, ease }}
-        className="relative my-auto w-full max-w-lg rounded-3xl border border-line bg-space p-6 shadow-[0_0_60px_-30px_#00b37e] md:p-8"
+        className="relative my-auto w-full max-w-lg rounded-3xl border border-line bg-space p-6 md:p-8"
       >
         <button
           type="button"

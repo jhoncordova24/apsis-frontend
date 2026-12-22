@@ -16,9 +16,12 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       lenis.scrollTo(a.getAttribute("href")!, { offset: 0 });
     };
     document.addEventListener("click", onAnchor);
+    const onLock = (e: Event) => ((e as CustomEvent<boolean>).detail ? lenis.stop() : lenis.start());
+    window.addEventListener("scroll-lock", onLock);
     return () => {
       cancelAnimationFrame(id);
       document.removeEventListener("click", onAnchor);
+      window.removeEventListener("scroll-lock", onLock);
       lenis.destroy();
     };
   }, []);

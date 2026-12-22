@@ -2,8 +2,8 @@ export const copy = {
   badge: "[ ORBITAL SOFTWARE ENGINEERING // EST. 2026 ]",
   heroLines: ["Llevamos tu software", "a su punto más alto."],
   heroSub:
-    "Diseñamos, construimos y escalamos productos digitales con precisión matemática: arquitectura limpia, código que dura y despliegues que no se caen.",
-  heroSubShort: "Diseñamos, construimos y escalamos productos digitales con precisión matemática.",
+    "Diseñamos y desarrollamos webs, apps y sistemas a medida, pensados para crecer contigo.",
+  heroSubShort: "Diseñamos y desarrollamos webs, apps y sistemas a medida.",
   nav: [
     { label: "Proceso", href: "#orbita" },
     { label: "Servicios", href: "#servicios" },
@@ -31,10 +31,10 @@ export const copy = {
     { tag: "ESCALA", title: "Escala", text: "Soporte, métricas y evolución continua, sin reescribir tu producto." },
   ],
   services: [
-    { title: "Desarrollo Web Full-Stack", text: "Next.js, APIs tipadas y bases de datos bien modeladas. Productos rápidos, accesibles y listos para tráfico real.", tags: ["Next.js", "Node", "PostgreSQL"], span: "md:col-span-4" },
-    { title: "Aplicaciones Móviles", text: "iOS y Android con una sola base de código y sensación nativa.", tags: ["React Native", "Expo"], span: "md:col-span-2" },
-    { title: "Sistemas a Medida & Cloud", text: "Backends, integraciones y plataformas en AWS/GCP con IaC, colas y monitoreo desde el día uno.", tags: ["AWS", "Docker", "Terraform"], span: "md:col-span-3" },
-    { title: "Integración de IA & Automatización", text: "Agentes, RAG y flujos que eliminan trabajo manual. IA con evaluación y costos controlados, no demos de feria.", tags: ["LLMs", "RAG", "Workflows"], span: "md:col-span-3" },
+    { title: "Desarrollo Web Full-Stack", text: "Plataformas y aplicaciones web rápidas, accesibles y listas para tráfico real, con la tecnología que mejor encaje en tu proyecto.", tags: ["E-commerce", "SaaS", "Portales", "APIs"] },
+    { title: "Aplicaciones Móviles", text: "Apps para iOS y Android, nativas o multiplataforma según lo que tu producto necesite.", tags: ["iOS", "Android", "Multiplataforma"] },
+    { title: "Sistemas a Medida & Cloud", text: "Backends, integraciones y plataformas en la nube que prefieras, con infraestructura automatizada y monitoreo desde el día uno.", tags: ["Integraciones", "Nube", "DevOps", "Migraciones"] },
+    { title: "Integración de IA & Automatización", text: "Agentes, asistentes y flujos que eliminan trabajo manual. IA con evaluación y costos controlados, no demos de feria.", tags: ["Agentes", "Chatbots", "Automatización"] },
   ],
   metrics: [
     { value: 99.9, suffix: "%", decimals: 1, label: "Uptime objetivo" },

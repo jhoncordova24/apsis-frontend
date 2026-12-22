@@ -33,7 +33,7 @@ export default function Navbar() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-colors duration-500",
-        solid && "bg-void/70 backdrop-blur-xl"
+        solid && "bg-void/85 backdrop-blur-xl"
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">

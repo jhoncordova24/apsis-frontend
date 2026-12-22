@@ -1,19 +1,24 @@
 "use client";
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import MagneticButton from "@/components/ui/MagneticButton";
+import VariableProximity from "@/components/ui/VariableProximity";
 import { openQuote } from "@/components/ui/QuoteModal";
 import { copy } from "@/lib/content/copy";
 
 export default function Footer() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
-  const y = useTransform(scrollYProgress, [0, 0.8], [120, 0]);
+  // Parallax: cada capa recorre una distancia distinta y todas encajan al llegar al final.
+  const reduce = useReducedMotion();
+  const textY = useTransform(scrollYProgress, [0, 1], [reduce ? 0 : -90, 0]);
+  const horizonY = useTransform(scrollYProgress, [0, 1], [reduce ? "0%" : "25%", "0%"]);
+  const wordY = useTransform(scrollYProgress, [0, 1], [reduce ? "0%" : "90%", "0%"]);
   const glow = useTransform(scrollYProgress, [0, 0.8], [0.3, 1]);
 
   return (
     <footer id="contacto" ref={ref} className="relative overflow-hidden pt-24 md:pt-32">
-      <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
+      <motion.div style={{ y: textY }} className="relative z-10 mx-auto max-w-4xl px-6 text-center">
         <h2 className="display text-3xl font-semibold leading-tight sm:text-4xl md:text-6xl">{copy.cta.title}</h2>
         <p className="mx-auto mt-6 max-w-xl text-white/60">{copy.cta.text}</p>
         <div className="mt-12">
@@ -22,28 +27,28 @@ export default function Footer() {
           </MagneticButton>
         </div>
         <p className="mono mt-6 break-all text-xs text-white/40">{copy.cta.email}</p>
-      </div>
+      </motion.div>
 
       <div className="relative mt-16 h-[38vw] min-h-[200px] md:mt-24 md:min-h-[220px]">
         {/* horizonte luminoso */}
         <motion.div
-          style={{ opacity: glow }}
+          style={{ opacity: glow, y: horizonY }}
           className="pointer-events-none absolute inset-x-[-20%] bottom-0 h-full"
         >
           <div className="absolute inset-x-0 bottom-[-60%] h-[120%] rounded-[50%] bg-emerald-glow/30 blur-[100px]" />
           <div className="absolute inset-x-[10%] bottom-[-50%] h-[100%] rounded-[50%] border-t border-emerald-glow/80 bg-void shadow-[0_-10px_60px_#10b981aa]" />
         </motion.div>
         <motion.div
-          style={{ y }}
+          style={{ y: wordY }}
           className="display pointer-events-none absolute inset-x-0 bottom-[-0.12em] z-10 select-none text-center text-[26vw] font-bold leading-none tracking-[-0.06em] text-white/90 [mask-image:linear-gradient(#000_30%,transparent_95%)]"
           aria-hidden
         >
-          APSIS
+          <VariableProximity text="APSIS" />
         </motion.div>
       </div>
 
-      <div className="relative z-20 border-t border-line bg-void">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-6 pb-20 pt-6 text-center sm:flex-row sm:py-6">
+      <div id="footer-bar" className="relative z-20 border-t border-line bg-void">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-6 py-6 text-center sm:flex-row">
           <span className="mono text-[11px] text-white/40">© 2026 APSIS — Desarrollo de Software</span>
           <span className="mono text-[11px] text-white/40">Apsis (n.): el punto más alto de una órbita.</span>
         </div>
