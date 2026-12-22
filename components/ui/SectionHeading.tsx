@@ -44,7 +44,8 @@ export default function SectionHeading({ eyebrow, title, className, compact, pla
       >
         {title.split(" ").map((word, i) => (
           <span key={i} aria-hidden>
-            <motion.span variants={blurWord} className="inline-block">
+            {/* En táctiles se anula el blur (obliga a repintar en cada fotograma): quedan solo opacidad y desplazamiento */}
+            <motion.span variants={blurWord} className="inline-block pointer-coarse:filter-none!">
               {word}
             </motion.span>{" "}
           </span>

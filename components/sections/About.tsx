@@ -24,8 +24,8 @@ export default function About() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start start"] });
-  const radius = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0, 10, 50, 150]);
-  const clipPath = useTransform(radius, (r) => `circle(${r}% at 50% 0%)`);
+  // Se escala un círculo de fondo (solo transform): recortar la sección con clip-path la repintaba entera en cada scroll
+  const scale = useTransform(scrollYProgress, [0, 0.3, 0.7, 0.9], [0, 0.08, 0.4, 1]);
   // El título se anima cuando el verde ya casi cubrió la sección, para que se vea
   const [play, setPlay] = useState(false);
   useMotionValueEvent(scrollYProgress, "change", (v) => {
@@ -33,11 +33,17 @@ export default function About() {
   });
   return (
     <section ref={ref} id="nosotros">
-      <motion.div
-        style={{ clipPath: reduce ? undefined : clipPath }}
-        className="overflow-hidden rounded-[2rem] bg-emerald text-void selection:bg-void selection:text-emerald md:rounded-[3rem]"
+      <div
+        className="relative isolate overflow-hidden rounded-[2rem] text-void selection:bg-void selection:text-emerald md:rounded-[3rem]"
       >
-        <div className="mx-auto max-w-7xl px-6 py-14 md:pt-20 md:pb-16">
+        {/* El diámetro llega justo a las esquinas inferiores: radio = distancia desde el centro del borde superior */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 [container-type:size]">
+          <motion.div
+            style={{ x: "-50%", y: "-50%", scale: reduce ? 1 : scale }}
+            className="absolute left-1/2 top-0 aspect-square w-[calc(2*hypot(50cqw,100cqh)+2px)] rounded-full bg-emerald"
+          />
+        </div>
+        <div className="relative mx-auto max-w-7xl px-6 py-14 md:pt-20 md:pb-16">
           <div className="grid gap-x-16 lg:grid-cols-[7fr_5fr] lg:items-start">
             <SectionHeading play={play} eyebrow={eyebrow} title={title} className="[&>p]:font-semibold [&>p]:text-void lg:mb-0! lg:[&>h2]:text-6xl" />
             <div className="space-y-4 text-base leading-relaxed text-void/80 sm:text-lg lg:pt-9">
@@ -52,7 +58,7 @@ export default function About() {
             ))}
           </ul>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
