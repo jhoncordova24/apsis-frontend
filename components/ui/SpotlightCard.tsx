@@ -31,7 +31,7 @@ export default function SpotlightCard({ children, className }: { children: React
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         style={{ background: "radial-gradient(420px circle at var(--x) var(--y), #10b981, transparent 60%)" }}
       />
-      <div className="relative flex h-full flex-col rounded-[calc(1.5rem-1px)] bg-space p-8">
+      <div className="relative flex h-full flex-col rounded-[calc(1.5rem-1px)] bg-space p-5 md:p-8">
         {/* glow interior */}
         <div
           className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"

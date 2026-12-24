@@ -56,13 +56,14 @@ export default function Services() {
               viewport={{ once: true, margin: "-80px" }}
               className="w-full min-w-0 shrink-0 snap-center"
             >
-              <SpotlightCard className="h-full min-h-[260px]">
-                <div className={i === 0 ? "my-6 flex flex-1 items-center justify-center" : ""}>
+              <SpotlightCard className="h-full">
+                {/* el teléfono es vertical: se reduce entero (zoom) para que no dicte la altura del carrusel */}
+                <div className={`mb-4 flex flex-1 items-center justify-center [&>*]:my-0 ${i === 1 ? "[zoom:0.65]" : ""}`}>
                   <Mock />
                 </div>
-                <div className={i === 0 ? "" : i === 1 ? "mt-2" : "mt-auto pt-6"}>
-                  <h3 className="display mb-3 text-2xl font-medium">{s.title}</h3>
-                  <p className="mb-6 text-white/60">{s.text}</p>
+                <div>
+                  <h3 className="display mb-2 text-xl font-medium">{s.title}</h3>
+                  <p className="mb-4 text-sm text-white/60">{s.text}</p>
                   <Tags tags={s.tags} />
                 </div>
               </SpotlightCard>
