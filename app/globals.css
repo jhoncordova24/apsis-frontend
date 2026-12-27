@@ -130,3 +130,13 @@ body {
   .phone-bar, .phone-row, .phone-check, .phone-dot, .phone-value { animation: none; }
   .phone-check { opacity: 1; }
 }
+
+/* ── FireStar: parpadeo de la estrella en el centro de la órbita ── */
+.star-pulse { animation: star-twinkle 4s ease-in-out infinite; }
+@keyframes star-twinkle {
+  0%, 100% { transform: scale(0.92); opacity: 0.7; }
+  50% { transform: scale(1.04); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .star-pulse { animation: none; }
+}

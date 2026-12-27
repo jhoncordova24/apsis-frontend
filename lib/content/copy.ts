@@ -43,5 +43,5 @@ export const copy = {
     { value: 100, suffix: "%", decimals: 0, label: "Código tuyo, sin lock-in" },
   ],
   stack: ["TypeScript", "Next.js", "React", "Node.js", "PostgreSQL", "Prisma", "Tailwind", "React Native", "Python", "Docker", "AWS", "Vercel", "Redis", "GraphQL", "OpenAI", "Terraform"],
-  cta: { title: "¿Listo para llevar tu proyecto al siguiente nivel?", text: "Cuéntanos qué quieres construir. Respondemos en menos de 24 horas con un enfoque técnico, no con una plantilla.", button: "Cotizar proyecto", email: "hola@apsis.dev" },
+  cta: { title: "¿Listo para llevar tu proyecto al siguiente nivel?", text: "Cuéntanos qué quieres construir. Respondemos en menos de 24 horas con un enfoque técnico, no con una plantilla.", button: "Cotizar proyecto", email: "jacordova838@gmail.com" },
 };

@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useMotionValueEvent, useSpring } from "framer-motion";
 import SectionHeading from "@/components/ui/SectionHeading";
+import FireStar from "@/components/ui/FireStar";
 import { copy } from "@/lib/content/copy";
 import { cn } from "@/lib/utils";
 
@@ -32,6 +33,41 @@ export default function OrbitWork() {
     return () => mq.removeEventListener("change", f);
   }, []);
   useMotionValueEvent(p, "change", (v) => setActive(Math.min(3, Math.round(v * 3))));
+
+  // Sin actividad y con la sección fijada, avanza a la siguiente fase. Mueve el scroll real
+  // (no un estado aparte), así al volver a hacer scroll no hay saltos.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timer = 0;
+    let locked = false; // modal abierto
+    const advance = () => {
+      const el = ref.current;
+      if (!el || locked || document.hidden) return;
+      const { top, height } = el.getBoundingClientRect();
+      const range = height - window.innerHeight;
+      if (top > 1 || -top > range) return; // la sección no está fijada
+      const v = (-top / range - 0.03) / 0.87; // mismo mapeo que `p`
+      const next = Math.floor(Math.max(v, 0) * 3 + 0.05) + 1;
+      if (next > 3) return;
+      window.scrollTo({ top: window.scrollY + top + (0.03 + (next / 3) * 0.87) * range, behavior: "smooth" });
+    };
+    const restart = () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(advance, 4000);
+    };
+    const onLock = (e: Event) => { locked = (e as CustomEvent<boolean>).detail; restart(); };
+    const events = ["scroll", "wheel", "touchstart", "touchend", "pointerdown", "keydown"] as const;
+    events.forEach((n) => window.addEventListener(n, restart, { passive: true }));
+    document.addEventListener("visibilitychange", restart);
+    window.addEventListener("scroll-lock", onLock);
+    restart();
+    return () => {
+      clearTimeout(timer);
+      events.forEach((n) => window.removeEventListener(n, restart));
+      document.removeEventListener("visibilitychange", restart);
+      window.removeEventListener("scroll-lock", onLock);
+    };
+  }, []);
 
   return (
     <section id="orbita" ref={ref} className="relative h-[270vh] md:h-[480vh]">
@@ -70,8 +106,7 @@ export default function OrbitWork() {
               <path d={arc} stroke="#fff" strokeOpacity=".08" strokeWidth="1.5" />
               <motion.path d={arc} stroke="#10b981" strokeWidth="2" strokeLinecap="round" style={{ pathLength: p }} />
               {/* cuerpo central */}
-              <circle cx={CX} cy={CY} r="9" fill="#fff" />
-              <circle cx={CX} cy={CY} r="40" fill="#10b981" opacity=".08" />
+              <FireStar cx={CX} cy={CY} />
               {/* nodos de fase */}
               {[0, 1, 2, 3].map((i) => {
                 const n = pt(i / 3);

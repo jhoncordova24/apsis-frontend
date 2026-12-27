@@ -40,8 +40,9 @@ export default function Navbar() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-        <a href="#top" className="display flex items-center gap-2.5 text-lg font-semibold tracking-tight">
-          <Logo size={30} /> APSIS
+        <a href="#top" className="display flex items-baseline gap-2 text-lg font-semibold tracking-tight">
+          {/* 13px = altura de mayúscula de Space Grotesk a 18px */}
+          <Logo size={13} /> APSIS
         </a>
         <nav className="hidden items-center gap-8 md:flex">
           {copy.nav.map((n) => (

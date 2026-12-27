@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { X } from "lucide-react";
+import { Check, X } from "lucide-react";
 
 const NUMBER = "51957995839";
 export const OPEN_QUOTE_EVENT = "open-quote";
@@ -11,14 +11,38 @@ export const openQuote = () => window.dispatchEvent(new Event(OPEN_QUOTE_EVENT))
 const TYPES = ["Aplicación web", "Aplicación móvil", "Agentes de IA / automatización", "Otro"];
 
 const field =
-  "w-full rounded-xl border border-line bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition focus:border-emerald/60";
+  "w-full rounded-xl border bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition";
 const label = "mono mb-1.5 block text-[10px] uppercase tracking-widest text-white/50";
+
+const EMPTY = { name: "", email: "", phone: "", type: "", details: "" };
+type Field = keyof typeof EMPTY;
+const MIN_DETAILS = 10;
+
+// Cada regla devuelve el mensaje de error, o "" si el valor es válido
+const RULES: Record<Field, (v: string) => string> = {
+  name: (v) => (!v ? "Ingresa tu nombre" : v.length < 2 || !/\p{L}/u.test(v) ? "Ingresa un nombre válido" : ""),
+  email: (v) => (!v ? "Ingresa tu email" : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "Email no válido, ej. tu@correo.com" : ""),
+  phone: (v) => {
+    if (!v) return "";
+    const digits = v.replace(/\D/g, "").length;
+    return !/^\+?[\d\s()-]+$/.test(v) || digits < 7 || digits > 15 ? "Teléfono no válido" : "";
+  },
+  type: (v) => (!v ? "Selecciona una opción" : ""),
+  details: (v) =>
+    !v ? "Cuéntanos sobre tu proyecto" : v.length < MIN_DETAILS ? `Escribe al menos ${MIN_DETAILS} caracteres (${v.length}/${MIN_DETAILS})` : "",
+};
 
 export default function QuoteModal() {
   const [open, setOpen] = useState(false);
+  const [values, setValues] = useState(EMPTY);
+  const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
 
   useEffect(() => {
-    const show = () => setOpen(true);
+    const show = () => {
+      setValues(EMPTY);
+      setTouched({});
+      setOpen(true);
+    };
     window.addEventListener(OPEN_QUOTE_EVENT, show);
     return () => window.removeEventListener(OPEN_QUOTE_EVENT, show);
   }, []);
@@ -41,10 +65,56 @@ export default function QuoteModal() {
     };
   }, [open]);
 
+  // El error aparece al salir del campo (o al enviar) y desde ahí se actualiza en cada tecla
+  const check = (name: Field) => {
+    const value = values[name].trim();
+    const error = RULES[name](value);
+    const invalid = !!touched[name] && !!error;
+    const valid = !!value && !error;
+    return { error, invalid, valid };
+  };
+
+  const bind = (name: Field) => {
+    const { invalid, valid } = check(name);
+    return {
+      id: `q-${name}`,
+      name,
+      value: values[name],
+      onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
+        setValues((v) => ({ ...v, [name]: e.target.value })),
+      onBlur: () => setTouched((t) => ({ ...t, [name]: true })),
+      "aria-invalid": invalid,
+      "aria-describedby": invalid ? `q-${name}-error` : undefined,
+      className: `${field} ${invalid ? "border-red-400/70" : valid ? "border-emerald/50 focus:border-emerald" : "border-line focus:border-emerald/60"}`,
+    };
+  };
+
+  const labelFor = (name: Field, text: string) => (
+    <label className={`${label} flex items-center gap-1.5`} htmlFor={`q-${name}`}>
+      {text}
+      {check(name).valid && <Check size={12} className="text-emerald" aria-hidden />}
+    </label>
+  );
+
+  const errorFor = (name: Field) => {
+    const { error, invalid } = check(name);
+    return (
+      <p id={`q-${name}-error`} aria-live="polite" className="mt-1 min-h-4 text-xs text-red-400">
+        {invalid ? error : ""}
+      </p>
+    );
+  };
+
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const d = new FormData(e.currentTarget);
-    const g = (k: string) => String(d.get(k) ?? "").trim();
+    const names = Object.keys(EMPTY) as Field[];
+    const firstInvalid = names.find((n) => RULES[n](values[n].trim()));
+    if (firstInvalid) {
+      setTouched(Object.fromEntries(names.map((n) => [n, true])));
+      e.currentTarget.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)?.focus();
+      return;
+    }
+    const g = (k: Field) => values[k].trim();
     const text =
       `Hola, quiero cotizar un proyecto.\n\n` +
       `Nombre: ${g("name")}\n` +
@@ -98,37 +168,43 @@ export default function QuoteModal() {
 
         <motion.form
           onSubmit={onSubmit}
-          className="mt-6 space-y-4"
+          noValidate
+          className="mt-6 space-y-1.5"
           initial="hidden"
           animate="show"
           variants={{ show: { transition: { staggerChildren: 0.07, delayChildren: 0.15 } } }}
         >
           <motion.div variants={item}>
-            <label className={label} htmlFor="q-name">Nombre</label>
-            <input id="q-name" name="name" required autoComplete="name" className={field} placeholder="Tu nombre" />
+            {labelFor("name", "Nombre")}
+            <input {...bind("name")} required autoComplete="name" placeholder="Tu nombre" />
+            {errorFor("name")}
           </motion.div>
-          <motion.div variants={item} className="grid gap-4 sm:grid-cols-2">
+          <motion.div variants={item} className="grid gap-x-4 gap-y-1.5 sm:grid-cols-2">
             <div>
-              <label className={label} htmlFor="q-email">Email</label>
-              <input id="q-email" name="email" type="email" required autoComplete="email" className={field} placeholder="tu@correo.com" />
+              {labelFor("email", "Email")}
+              <input {...bind("email")} type="email" required autoComplete="email" placeholder="tu@correo.com" />
+              {errorFor("email")}
             </div>
             <div>
-              <label className={label} htmlFor="q-phone">Teléfono (opcional)</label>
-              <input id="q-phone" name="phone" type="tel" autoComplete="tel" className={field} placeholder="999 999 999" />
+              {labelFor("phone", "Teléfono (opcional)")}
+              <input {...bind("phone")} type="tel" autoComplete="tel" placeholder="999 999 999" />
+              {errorFor("phone")}
             </div>
           </motion.div>
           <motion.div variants={item}>
-            <label className={label} htmlFor="q-type">Tipo de proyecto</label>
-            <select id="q-type" name="type" required defaultValue="" className={field}>
+            {labelFor("type", "Tipo de proyecto")}
+            <select {...bind("type")} required>
               <option value="" disabled>Selecciona una opción</option>
               {TYPES.map((t) => (
                 <option key={t} value={t} className="bg-space">{t}</option>
               ))}
             </select>
+            {errorFor("type")}
           </motion.div>
           <motion.div variants={item}>
-            <label className={label} htmlFor="q-details">Cuéntanos del proyecto</label>
-            <textarea id="q-details" name="details" required rows={4} className={`${field} resize-none`} placeholder="Objetivo, plazos, presupuesto aproximado…" />
+            {labelFor("details", "Cuéntanos del proyecto")}
+            <textarea {...bind("details")} required rows={4} style={{ resize: "none" }} placeholder="Objetivo, plazos, presupuesto aproximado…" />
+            {errorFor("details")}
           </motion.div>
           <motion.button
             variants={item}

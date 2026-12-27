@@ -26,7 +26,6 @@ export default function Footer() {
             {copy.cta.button}
           </MagneticButton>
         </div>
-        <p className="mono mt-6 break-all text-xs text-white/40">{copy.cta.email}</p>
       </motion.div>
 
       <div className="relative mt-16 h-[38vw] min-h-[200px] md:mt-24 md:min-h-[220px]">
